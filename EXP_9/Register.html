@@ -1,0 +1,87 @@
+<div id="register">
+<h2>Register</h2>
+<form id="registerForm">
+Username: <input type="text" id="regUsername"><br>
+Password: <input type="password" id="regPassword"><br>
+Email: <input type="email" id="email"><br>
+<input type="submit" value="Register">
+</form>
+<div id="registerError" class="error"></div>
+</div>
+// Script.js
+$(document).ready(function() {
+
+// Load login page by default
+$('#content').load('login.html');
+
+// Handle navigation clicks
+$('nav a').click(function(e) {
+e.preventDefault();
+var page = $(this).attr('href');
+$('#content').load(page);
+});
+
+// Handle login form submission
+$(document).on('submit', '#loginForm', function(e) {
+e.preventDefault();
+var username = $('#username').val();
+var password = $('#password').val();
+
+// Perform validation
+if (!username || !password) {
+$('#loginError').text('Please fill in all fields.');
+} else {
+// Demo success message
+$('#loginError').text('Login successful.');
+}
+});
+
+// Handle registration form submission
+$(document).on('submit', '#registerForm', function(e) {
+e.preventDefault();
+var regUsername = $('#regUsername').val();
+var regPassword = $('#regPassword').val();
+var email = $('#email').val();
+
+// Perform validation
+if (!regUsername || !regPassword || !email) {
+$('#registerError').text('Please fill in all fields.');
+} else {
+// Demo success message
+$('#registerError').text('Registration successful.');
+}
+});
+
+});
+/* Styles.css */
+header {
+background-color: #333;
+color: #fff;
+text-align: center;
+padding: 20px;
+}
+
+nav ul {
+list-style-type: none;
+padding: 0;
+text-align: center;
+}
+
+nav ul li {
+display: inline;
+margin-right: 20px;
+}
+
+nav ul li a {
+color: #333;
+text-decoration: none;
+}
+
+#content {
+width: 80%;
+margin: 20px auto;
+}
+
+.error {
+color: red;
+}

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login Page</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+
+        header {
+            background-color: #333;
+            padding: 10px;
+            color: white;
+            text-align: center;
+        }
+
+        nav {
+            background-color: #ddd;
+            padding: 10px;
+            text-align: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            margin: 0 15px;
+        }
+
+        nav a:hover {
+            color: #555;
+        }
+
+        form {
+            max-width: 400px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 15px;
+            box-sizing: border-box;
+        }
+
+        button {
+            background-color: #333;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        button:hover {
+            background-color: #555;
+        }
+
+        .error {
+            color: red;
+            font-size: 14px;
+        }
+
+        .signup-link {
+            margin-top: 10px;
+            text-align: center;
+        }
+
+        .signup-link a {
+            color: #333;
+        }
+
+        .signup-link a:hover {
+            color: #555;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Login Page</h1>
+</header>
+
+<nav>
+    <a href="index.html">Home</a> |
+    <a href="#">Login</a> |
+    <a href="sign-up.html">Signup</a>
+</nav>
+
+<form id="loginForm" onsubmit="return validateForm()">
+
+    <label for="email">Email:</label>
+    <input type="email" id="email" name="email" required>
+
+    <p class="error" id="emailError"></p>
+
+    <label for="password">Password:</label>
+    <input 
+        type="password"
+        id="password"
+        name="password"
+        required
+        title="Password must contain at least one uppercase letter, one lowercase letter, one special character, and be at least 6 characters long">
+
+    <p class="error" id="passwordError"></p>
+
+    <button type="submit">Login</button>
+
+    <div class="signup-link">
+        <p>New user? <a href="sign-up.html">Sign up</a></p>
+    </div>
+
+</form>
+
+<script>
+function validateForm() {
+    var email = document.getElementById("email").value;
+    var password = document.getElementById("password").value;
+
+    var emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+    var passwordPattern = /^(?=.*[a-z])(?=.*[A-Z])(?=.*[@$!%*?&])[A-Za-z0-9@$!%*?&]{6,}$/;
+
+    var emailError = document.getElementById("emailError");
+    var passwordError = document.getElementById("passwordError");
+
+    // Reset errors
+    emailError.textContent = "";
+    passwordError.textContent = "";
+
+    if (!email || !password) {
+        alert("All fields are required.");
+        return false;
+    }
+
+    if (!emailPattern.test(email)) {
+        emailError.textContent = "Please enter a valid email address.";
+        return false;
+    }
+
+    if (!passwordPattern.test(password)) {
+        passwordError.textContent =
+            "Password must have at least 1 uppercase, 1 lowercase, 1 special character, and 6 characters.";
+        return false;
+    }
+
+    alert("Login successful! Redirecting...");
+    window.location.href = "index.html";
+    return false; // prevent actual form submission
+}
+</script>
+
+</body>
+</html>
